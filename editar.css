@@ -1,3 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --meia-noite: #0a1a3f;
+    --azul: #1f5bff;
+    --azul-forte: #1445cc;
+    --gelo: #eef3ff;
+    --tinta: #12203f;
+    --tinta-suave: #5a6b8c;
+    --linha: #d5e1fb;
+    --linha-campo: #c9d7f2;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -5,77 +24,165 @@
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #f0f0f5;
-    color: #252525;
-    padding: 40px;
+    font-family: 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background-color: var(--gelo);
+    color: var(--tinta);
+    padding: 40px 20px;
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--azul);
+    outline-offset: 3px;
 }
 
 main {
-    max-width: 460px;
+    position: relative;
+    max-width: 480px;
     margin: 0 auto;
     background-color: #ffffff;
-    padding: 30px;
-    border: 1px solid #d0d0dc;
-    border-radius: 10px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    padding: 34px;
+    border: 1px solid var(--linha);
+    border-radius: 18px;
+    box-shadow: 0 16px 36px rgba(20, 69, 204, 0.12);
+}
+
+main::after {
+    content: "";
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle closest-side, var(--gelo) 0 8%, var(--azul) 9% 32%, transparent 33%),
+        conic-gradient(transparent 0 20%, rgba(255, 255, 255, 0.28) 25%, transparent 30% 70%, rgba(255, 255, 255, 0.28) 75%, transparent 80%),
+        repeating-radial-gradient(circle, var(--meia-noite) 0 2px, #17357a 3px 4px);
+}
+
+main:focus-within::after {
+    animation: girar 2.4s linear infinite;
 }
 
 .voltar {
     display: inline-block;
-    color: #5b57e7;
-    font-weight: bold;
-    margin-bottom: 18px;
-    font-size: 15px;
+    color: var(--azul-forte);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    margin-bottom: 20px;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.voltar:hover {
+    color: var(--meia-noite);
+    transform: translateX(-3px);
 }
 
 h1 {
-    font-size: 30px;
-    margin-bottom: 20px;
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--meia-noite);
+    margin-bottom: 24px;
+    padding-right: 68px;
 }
 
 .campo {
     display: flex;
     flex-direction: column;
-    margin-bottom: 14px;
-    gap: 6px;
+    margin-bottom: 16px;
+    gap: 7px;
 }
 
 label {
-    font-size: 15px;
-    font-weight: bold;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--tinta);
 }
 
-input {
+input,
+select {
     width: 100%;
-    height: 41px;
-    padding: 9px 11px;
-    border: 2px solid #c5c5d2;
-    border-radius: 6px;
-    font-size: 15px;
-    color: #252525;
-    background-color: #ffffff;
+    height: 46px;
+    padding: 10px 14px;
+    border: 2px solid var(--linha-campo);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--tinta);
+    background-color: #f7f9ff;
     outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
-input:focus {
-    border-color: #5b57e7;
-    box-shadow: 0 0 0 3px rgba(91, 87, 231, 0.12);
+input::placeholder {
+    color: #7a89aa;
+}
+
+input:hover,
+select:hover {
+    border-color: #93b4ff;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--azul);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(31, 91, 255, 0.16);
 }
 
 #botaoSalvar {
     width: 100%;
-    padding: 13px;
-    margin-top: 9px;
-    background-color: #5b57d9;
+    padding: 14px;
+    margin-top: 10px;
+    background-color: var(--azul);
     color: #ffffff;
     border: none;
-    border-radius: 6px;
-    font-size: 16px;
-    font-weight: bold;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
     cursor: pointer;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
 }
 
 #botaoSalvar:hover {
-    background-color: #4844c4;
+    background-color: var(--azul-forte);
+    box-shadow: 0 8px 18px rgba(31, 91, 255, 0.3);
+}
+
+#botaoSalvar:active {
+    transform: translateY(1px);
+}
+
+@media (max-width: 520px) {
+    body {
+        padding: 20px 14px;
+    }
+
+    main {
+        padding: 26px 20px;
+    }
+
+    main::after {
+        top: 22px;
+        right: 20px;
+    }
+
+    h1 {
+        font-size: 1.45rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }

@@ -1,3 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --meia-noite: #0a1a3f;
+    --azul: #1f5bff;
+    --azul-forte: #1445cc;
+    --azul-claro: #dce8ff;
+    --gelo: #eef3ff;
+    --tinta: #12203f;
+    --tinta-suave: #5a6b8c;
+    --linha: #d5e1fb;
+    --perigo: #d92d20;
+    --sombra: 0 6px 18px rgba(20, 69, 204, 0.08);
+    --sombra-forte: 0 16px 32px rgba(20, 69, 204, 0.18);
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
 
 * {
     margin: 0;
@@ -6,39 +27,62 @@
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #f0f0f5;
-    color: #252525;
-    padding: 40px;
+    font-family: 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background-color: var(--gelo);
+    color: var(--tinta);
+    padding: 40px 24px;
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--azul);
+    outline-offset: 3px;
 }
 
 header {
-    max-width: 900px;
-    margin: 0 auto 25px;
-    padding-bottom: 18px;
-    border-bottom: 3px solid #5b57e7;
+    max-width: 1100px;
+    margin: 0 auto 32px;
+    padding: 24px 28px;
+    background-color: var(--meia-noite);
+    border-radius: 16px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 16px;
 }
 
 header h1 {
-    font-size: 30px;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
 }
 
 .link-cadastrar {
-    color: #5b57e7;
-    font-weight: bold;
+    background-color: var(--azul);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
     text-decoration: none;
-    font-size: 16px;
+    padding: 11px 22px;
+    border-radius: 10px;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .link-cadastrar:hover {
-    text-decoration: underline;
+    background-color: #ffffff;
+    color: var(--azul-forte);
+    transform: translateY(-2px);
+}
+
+.link-cadastrar:focus-visible {
+    outline-color: #ffffff;
 }
 
 main {
-    max-width: 900px;
+    max-width: 1100px;
     margin: 0 auto;
 }
 
@@ -50,27 +94,36 @@ main {
 
 .musica {
     background-color: #ffffff;
-    border: 1px solid #d0d0dc;
-    border-radius: 9px;
-    padding: 20px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+    border: 1px solid var(--linha);
+    border-left: 5px solid var(--azul);
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: var(--sombra);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.musica:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-forte);
 }
 
 .musica h2 {
-    font-size: 23px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--meia-noite);
     margin-bottom: 4px;
 }
 
 .artista {
-    font-size: 17px;
-    color: #444444;
-    margin-bottom: 5px;
+    font-size: 1rem;
+    color: var(--tinta);
+    margin-bottom: 6px;
 }
 
 .detalhes {
-    font-size: 14px;
-    color: #777777;
-    margin-bottom: 15px;
+    font-size: 0.875rem;
+    color: var(--tinta-suave);
+    margin-bottom: 16px;
 }
 
 .acoes {
@@ -82,111 +135,156 @@ main {
 .editar,
 .apagar {
     display: inline-block;
-    padding: 9px 16px;
-    border-radius: 6px;
-    font-size: 15px;
-    font-weight: bold;
+    padding: 9px 18px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
     cursor: pointer;
     background-color: #ffffff;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .editar {
-    color: #5b57e7;
-    border: 2px solid #5b57e7;
+    color: var(--azul-forte);
+    border: 2px solid var(--azul);
     text-decoration: none;
 }
 
 .editar:hover {
-    background-color: #5b57e7;
+    background-color: var(--azul);
     color: #ffffff;
 }
 
 .apagar {
-    color: #d92d20;
-    border: 2px solid #d92d20;
+    color: var(--perigo);
+    border: 2px solid var(--perigo);
 }
 
 .apagar:hover {
-    background-color: #d92d20;
+    background-color: var(--perigo);
     color: #ffffff;
 }
 
 #lista-musicas {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 20px;
-    padding: 20px 0;
-    font-family: system-ui, -apple-system, sans-serif;
+    gap: 22px;
+    padding: 8px 0 20px;
 }
-
 
 .card-musica {
+    position: relative;
     background-color: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 20px;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--linha);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--sombra);
     display: flex;
     flex-direction: column;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
+.card-musica::after {
+    content: "";
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle closest-side, var(--gelo) 0 8%, var(--azul) 9% 32%, transparent 33%),
+        conic-gradient(transparent 0 20%, rgba(255, 255, 255, 0.28) 25%, transparent 30% 70%, rgba(255, 255, 255, 0.28) 75%, transparent 80%),
+        repeating-radial-gradient(circle, var(--meia-noite) 0 2px, #17357a 3px 4px);
+}
 
 .card-musica:hover {
     transform: translateY(-4px);
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--sombra-forte);
+    border-color: var(--azul);
 }
 
+.card-musica:hover::after {
+    animation: girar 2.4s linear infinite;
+}
 
 .titulo-musica {
-    font-size: 1.2rem;
-    color: #1a202c;
-    margin: 0 0 6px 0;
+    font-size: 1.1rem;
     font-weight: 700;
+    color: var(--meia-noite);
+    margin: 0 0 6px 0;
+    padding-right: 68px;
 }
 
 .artista-musica {
-    font-size: 0.95rem;
-    color: #718096;
+    font-size: 0.9rem;
+    color: var(--tinta-suave);
     margin: 0 0 16px 0;
+    padding-right: 68px;
 }
 
 .tags-musica {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 20px;
+    gap: 8px;
+    margin-bottom: 22px;
 }
-
 
 .badge {
     font-size: 0.75rem;
-    font-weight: 500;
-    padding: 4px 10px;
+    font-weight: 600;
+    padding: 5px 12px;
     border-radius: 9999px;
-    background-color: #f1f5f9;
-    color: #475569;
+    background-color: #e9eefa;
+    color: #3d4f75;
 }
 
-
 .badge.genero {
-    background-color: #e0f2fe;
-    color: #0369a1;
+    background-color: var(--azul-claro);
+    color: var(--azul-forte);
 }
 
 .botao-editar {
     display: block;
     text-align: center;
     text-decoration: none;
-    background-color: #4f46e5;
+    background-color: var(--azul);
     color: #ffffff;
     font-size: 0.9rem;
-    font-weight: 600;
-    padding: 8px 16px;
-    border-radius: 8px;
+    font-weight: 700;
+    padding: 11px 16px;
+    border-radius: 10px;
     margin-top: auto;
-    transition: background-color 0.2s ease;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
+
 .botao-editar:hover {
-    background-color: #4338ca;
+    background-color: var(--azul-forte);
+    box-shadow: 0 8px 18px rgba(31, 91, 255, 0.3);
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px 14px;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 1.35rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }
